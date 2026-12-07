@@ -348,7 +348,7 @@ section{position:relative}
 .stats{container-type:inline-size;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stat{padding:30px 24px 30px 0}
 .stat + .stat{padding-left:24px;border-left:1px solid var(--line)}
-.stat-num{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.25em;row-gap:.1em;font-family:var(--font-display);font-stretch:100%;font-weight:800;font-size:clamp(26px,2.5vw,36px);font-size:clamp(22px,2.75cqi,38px);line-height:1;color:var(--accent);letter-spacing:-.01em;white-space:nowrap}
+.stat-num{font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.25em;row-gap:.1em;font-family:var(--font-display);font-stretch:100%;font-weight:800;font-size:clamp(26px,2.5vw,36px);font-size:clamp(22px,2.75cqi,38px);line-height:1;color:var(--accent);letter-spacing:-.01em;white-space:nowrap}
 .stat-num small{font-size:.5em;font-weight:700;letter-spacing:0}
 .stat-label{display:block;margin-top:12px;font-size:14px;line-height:1.45;color:var(--text-soft)}
 
@@ -614,7 +614,7 @@ section{position:relative}
 .dlg-meta dd{margin:0;font-size:14px;color:var(--text)}
 .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;margin:0 0 36px}
 .metrics[hidden]{display:none}
-.metric-num{display:block;font-family:var(--font-display);font-stretch:100%;font-weight:800;font-size:clamp(24px,2.4vw,32px);line-height:1.05;color:var(--accent)}
+.metric-num{font-variant-numeric:tabular-nums;display:block;font-family:var(--font-display);font-stretch:100%;font-weight:800;font-size:clamp(24px,2.4vw,32px);line-height:1.05;color:var(--accent)}
 .metric-label{display:block;font-size:14px;color:var(--text-soft);margin-top:6px;line-height:1.4}
 .dlg-sub{display:block;margin:0 0 14px}
 .dlg-list{margin:0 0 32px;padding:0;list-style:none;display:grid;gap:12px}
@@ -1578,6 +1578,69 @@ const tr = key => (I18N[lang] && I18N[lang][key]) ?? I18N.no[key] ?? '';
 const tc = c => c.t[lang] || c.t.no;
 const pick = v => (v && typeof v === 'object') ? (v[lang] || v.no) : v;
 const fmt = n => Math.round(n).toLocaleString(lang === 'en' ? 'en-US' : 'nb-NO');
+/* Tall som teller opp fra 0 til resultatet. Finner alle tall i en tekst (f.eks. «886 000+», «9,1 %»,
+   «32,7 mill.», «NOK 100,000+», «25 + 150») og teller dem opp samtidig, med samme tusenskille,
+   desimaler og tekst rundt som i det endelige tallet. Hvert tall telles opp én gang per sidevisning. */
+const NUM_RE = /\d+(?:[ \u00a0\u202f.,]\d+)*/g;
+function numParts(text){
+  const parts = []; let last = 0;
+  text.replace(NUM_RE, (m, at) => {
+    parts.push(text.slice(last, at));
+    const segs = m.split(/[ \u00a0\u202f.,]/), seps = m.match(/[ \u00a0\u202f.,]/g) || [];
+    let dec = '', dsep = '';
+    if (seps.length && segs[segs.length - 1].length !== 3) { dec = segs.pop(); dsep = seps.pop(); }
+    parts.push({v: +(segs.join('') + (dec ? '.' + dec : '')), d: dec.length, gsep: seps[0] || '', dsep});
+    last = at + m.length; return m;
+  });
+  parts.push(text.slice(last));
+  return parts;
+}
+function numText(parts, p){
+  return parts.map(x => {
+    if (typeof x === 'string') return x;
+    let [i, f] = (x.v * p).toFixed(x.d).split('.');
+    if (x.gsep) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, x.gsep);
+    return f ? i + x.dsep + f : i;
+  }).join('');
+}
+function countTo(el, text, delay){
+  const parts = numParts(text), run = el._run = (el._run || 0) + 1;
+  el.classList.add('counted');
+  if (reduce || parts.length < 3) { el.textContent = text; return; }
+  el.textContent = numText(parts, 0);
+  let t0 = null;
+  const dur = 1600, step = t => {
+    if (el._run !== run) return;
+    if (t0 === null) t0 = t + (delay || 0);
+    const p = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = p < 1 ? numText(parts, e) : text;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const statText = el => fmt(+el.dataset.count) + (el.dataset.suffix || '');
+function countUp(el){
+  if (el.classList.contains('counted')) return;
+  const r = el.closest('.reveal'), d = r ? parseFloat(r.style.getPropertyValue('--d')) || 0 : 0;
+  countTo(el, statText(el), d * 1000);
+}
+/* Tallene i casene lages når caset åpnes, så de settes til 0 med en gang og telles opp når de vises */
+const metricObs = new IntersectionObserver(entries => entries.forEach(en => {
+  if (!en.isIntersecting) return;
+  metricObs.unobserve(en.target);
+  countTo(en.target, en.target.dataset.final);
+}), {threshold:.6});
+function armMetrics(animate){
+  metricObs.disconnect();
+  document.querySelectorAll('#dlg-metrics .metric-num').forEach(el => {
+    el.dataset.final = el.textContent;
+    if (!animate || reduce) return;
+    const parts = numParts(el.textContent);
+    if (parts.length < 3) return;
+    el.textContent = numText(parts, 0);
+    metricObs.observe(el);
+  });
+}
 
 /* ---------- Bygg kortene ---------- */
 const list = $('cases');
@@ -1905,6 +1968,7 @@ function fillDialog(i, keepMedia){
   ].concat(c.tools ? [[tr('dlg.tools'), c.tools.join(', ')]] : []).map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('dlg-metrics').hidden = !(x.metrics && x.metrics.length);
   $('dlg-metrics').innerHTML = (x.metrics || []).map(([n,l]) => `<div><span class="metric-num">${esc(n)}</span><span class="metric-label">${esc(l)}</span></div>`).join('');
+  armMetrics(!keepMedia);
   $('dlg-list').innerHTML = x.bullets.map(b => `<li>${esc(b)}</li>`).join('');
   $('dlg-quote').innerHTML = c.quote ? [].concat(c.quote).map(q => `<blockquote class="quote"><p>${esc(pick(q.text))}</p><footer>${esc(pick(q.by))}</footer></blockquote>`).join('') : '';
   $('dlg-gal').innerHTML = c.gallery ? `<span class="label">${tr('dlg.gal')}</span><ul class="gal-grid">${c.gallery.map((g,k) => `<li><button type="button" class="gal-item" data-g="${k}" aria-label="${esc(pick(g.cap))}"><img src="${g.src}" alt="" loading="lazy"></button></li>`).join('')}</ul>` : '';
@@ -1973,7 +2037,7 @@ function applyLang(next, save){
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', tr(el.dataset.i18nPh)); });
   if (window.chatRelang) window.chatRelang();
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.setAttribute('alt', tr(el.dataset.i18nAlt)); });
-  document.querySelectorAll('[data-count].counted').forEach(el => { el.textContent = fmt(+el.dataset.count) + (el.dataset.suffix || ''); });
+  document.querySelectorAll('[data-count].counted').forEach(el => { el._run = (el._run || 0) + 1; el.textContent = statText(el); });
   document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
   { const src = document.querySelector(`.lang-btn[data-lang="${lang}"] .flag`);
     if (src) document.querySelectorAll('.lang-toggle').forEach(t => { t.innerHTML = src.outerHTML + `<span>${lang === 'en' ? 'EN' : 'NO'}</span>`; }); }
@@ -2161,19 +2225,6 @@ const secObs = new IntersectionObserver(entries => {
 ['top','arbeid','verktoy','anbefalinger','attester','om-meg','kontakt'].forEach(id => secObs.observe($(id)));
 
 /* ---------- Animasjon ved scroll ---------- */
-function countUp(el){
-  const target = +el.dataset.count, suffix = el.dataset.suffix || '';
-  el.classList.add('counted');
-  if (reduce) { el.textContent = fmt(target) + suffix; return; }
-  const t0 = performance.now(), dur = 1600, run = el._run = (el._run || 0) + 1;
-  const step = t => {
-    if (el._run !== run) return;
-    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-    el.textContent = fmt(target * e) + suffix;
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
 const revObs = new IntersectionObserver(entries => {
   entries.forEach(en => {
     const el = en.target;
