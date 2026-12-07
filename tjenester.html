@@ -135,10 +135,21 @@ button{font:inherit;color:inherit}
 .site-header.scrolled{background:rgba(14,12,11,.78);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
 .site-header .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
 .site-header .lang{justify-self:end}
+/* Forsiden: Kontakt står alltid ved siden av språkvalget. Menyen glir ned med en gang man scroller */
+.nav{--g:clamp(14px,2.4vw,32px)}
+.hdr-right{justify-self:end;display:flex;align-items:center;gap:12px}
+.top-cta{display:none}
+@media (min-width:761px){html[data-page="home"] header.site-header .nav{opacity:0;transform:translateY(-36px);transition:opacity .7s cubic-bezier(.2,0,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+html[data-page="home"] header.site-header.nav-in .nav{opacity:1;transform:none}
+html[data-page="home"] .site-header:not(.nav-in) .nav{pointer-events:none}
+html[data-page="home"] .top-cta{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;background:var(--accent);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;box-shadow:0 6px 20px rgba(255,122,26,.3);transition:background .2s}
+html[data-page="home"] .top-cta:hover{background:#ff9447}
+html[data-page="home"] .site-header .nav a.nav-cta{display:none}}
+@media (max-width:760px){.hdr-right{display:none}}
 .nav{justify-self:center}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15px;white-space:nowrap}
 .brand-sub{font-weight:400;color:var(--muted);margin-left:-4px}
-.nav{display:flex;gap:clamp(14px,2.4vw,32px)}
+.nav{display:flex;gap:var(--g)}
 .nav a{text-decoration:none;font-size:14px;color:var(--muted);transition:color .2s;white-space:nowrap}
 .nav a .n{color:var(--faint);margin-right:6px;transition:color .2s}
 .nav a:hover,.nav a.active{color:var(--text)}
@@ -253,8 +264,8 @@ section{position:relative}
 .thanks{margin:clamp(80px,10vw,140px) 0 18px;text-align:center;font-family:var(--font-display);font-stretch:100%;font-weight:800;font-size:clamp(18px,1.8vw,24px);letter-spacing:.02em;color:var(--text)}
 
 /* ---------- Hero ---------- */
-.hero{display:flex;flex-direction:column;overflow:hidden}
-.hero-main{flex:1;padding-bottom:34px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,5vh,60px);padding-top:calc(var(--header-h) + clamp(4px,1vh,14px))}
+.hero{display:flex;flex-direction:column;overflow:hidden;overflow:clip visible}
+.hero-main{flex:1;padding-bottom:clamp(48px,7vh,88px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(48px,8vh,100px);padding-top:calc(var(--header-h) + clamp(22px,3.5vh,44px))}
 /* Like mye luft fra ballen ned til titlene som fra «Hei»-teksten ned til ballen (samme gap). Ballen svever opptil 14 px opp, så titlene trekkes litt opp for at avstanden skal se lik ut i snitt */
 .hero-nav{margin-top:-12px!important}
 .hero-copy{text-align:center;padding:0 var(--gutter)}
@@ -264,7 +275,7 @@ section{position:relative}
 .hero-slogan{margin:10px auto 0;max-width:none}
 /* Slagordet øverst: «seere om til kunder» holdes på én linje, en tynn bue går under linjen fra «seere» til en håndtegnet hvit ring rundt «kunder». Like mye luft over og under linjen */.sl-link{position:relative;display:inline-block;white-space:nowrap;margin:.45em 0}.sl-arc{position:absolute;left:0;top:0;width:0;height:0;overflow:visible;pointer-events:none}.sl-from{color:#fff}.slogan-key{position:relative;display:inline-block;color:#fff;font-weight:700;padding:0 .14em;margin:0 .2em}.sl-ring{position:absolute;left:-.3em;top:-.24em;width:calc(100% + .6em);height:calc(100% + .44em);overflow:visible;pointer-events:none}.sl-arc path,.sl-ring path{fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 /* PC: sitatet står til venstre for ballen, speilvendt av «Spør meg». Mobil: under overskriften */.hero-side{position:absolute;z-index:4;right:calc(100% + var(--ask-gap));top:50%;transform:translateY(-50%);width:min(26ch,calc((100vw - 100%) / 2 - var(--ask-gap) - 24px));margin:0;text-align:right;font-size:clamp(16px,1.3vw,20px)}@media (min-width:761px){.hero-copy .hero-slogan{display:none}}@media (max-width:760px){.hero-side{display:none}}
-/* Lave skjermer: tettere luft i toppen, så toppen av casene synes uten å scrolle */@media (max-height:860px) and (min-width:761px){.hero-main{gap:clamp(16px,3vh,40px);padding-bottom:14px}.logos{margin-bottom:16px}.logos li{height:28px}.logos li.lg-big{height:38px}.logos li.lg-sm{height:19px}#arbeid{padding-top:8px}}
+/* Lave skjermer: tettere luft i toppen, så toppen av casene synes uten å scrolle */@media (max-height:860px) and (min-width:761px){.hero-main{gap:clamp(34px,5vh,56px);padding-bottom:40px}.logos{margin-bottom:16px}.logos li{height:28px}.logos li.lg-big{height:38px}.logos li.lg-sm{height:19px}#arbeid{padding-top:8px}}
 .hero-visual{position:relative;width:min(66vw,34vh,400px);aspect-ratio:1}
 /* Bare ballen og figuren svever. Pilen og «Spør meg» står i ro */
 .hero-float{position:absolute;inset:0;animation:float 6s ease-in-out infinite}
@@ -334,10 +345,10 @@ section{position:relative}
 
 .work-stats{margin-top:clamp(56px,5.6vw,84px)}
 .stats-title{margin:0 0 clamp(20px,2.4vw,32px);font-family:var(--font-display);font-stretch:100%;font-weight:900;text-transform:uppercase;line-height:.92;font-size:clamp(22px,4vw,58px);text-align:center;color:var(--text)}
-.stats{container-type:inline-size;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stats{container-type:inline-size;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .stat{padding:30px 24px 30px 0}
 .stat + .stat{padding-left:24px;border-left:1px solid var(--line)}
-.stat-num{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.25em;row-gap:.1em;font-family:var(--font-display);font-stretch:100%;font-weight:800;font-size:clamp(26px,2.5vw,36px);font-size:clamp(22px,2.75cqi,38px);line-height:1;color:var(--accent);letter-spacing:-.01em;white-space:nowrap}
+.stat-num{font-variant-numeric:tabular-nums;display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.25em;row-gap:.1em;font-family:var(--font-display);font-stretch:100%;font-weight:800;font-size:clamp(26px,2.5vw,36px);font-size:clamp(22px,2.75cqi,38px);line-height:1;color:var(--accent);letter-spacing:-.01em;white-space:nowrap}
 .stat-num small{font-size:.5em;font-weight:700;letter-spacing:0}
 .stat-label{display:block;margin-top:12px;font-size:14px;line-height:1.45;color:var(--text-soft)}
 
@@ -369,7 +380,7 @@ section{position:relative}
 .case-open svg{width:16px;height:16px}
 .logos{position:relative;margin:clamp(0px,.6vw,6px) 0 clamp(48px,4.4vw,63px);padding:0}
 .logos-track{display:flex;justify-content:center}
-.logos ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(14px,1.4vw,26px) clamp(22px,2.8vw,44px);list-style:none;margin:0;padding:0}
+.logos ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:clamp(14px,1.4vw,26px) clamp(18px,2vw,34px);list-style:none;margin:0;padding:0}
 .logos li{flex:none;display:flex;align-items:center;height:clamp(26px,2.7vw,38px);opacity:.6;transition:opacity .25s}
 .logos a{display:flex;align-items:center;height:100%;-webkit-tap-highlight-color:transparent;border-radius:6px}
 .logos img{transition:filter .25s}
@@ -380,6 +391,17 @@ section{position:relative}
 .logos img{height:100%;width:auto;display:block}
 .logos li.lg-big{height:clamp(38px,3.9vw,54px)}
 .logos li.lg-sm{height:clamp(19px,1.9vw,26px)}
+.logos ul[aria-hidden]{display:none}
+/* Mobil: logoene i én rad som glir rolig sidelengs, i stedet for å bryte over flere rader */
+@media (max-width:760px){.logos{overflow:hidden;margin-left:calc(-1 * var(--gutter));margin-right:calc(-1 * var(--gutter));-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.logos-track{justify-content:flex-start;width:max-content;animation:logoGlide 30s linear infinite}
+.logos ul,.logos ul[aria-hidden]{display:flex;flex-wrap:nowrap;gap:0 24px;padding-right:24px}
+.logos li{height:28px}.logos li.lg-big{height:40px}.logos li.lg-sm{height:20px}
+/* SiO som nr. 4 i raden på mobil */.logos li:nth-child(n+4){order:2}.logos li:last-child{order:1}}
+@keyframes logoGlide{to{transform:translateX(-50%)}}
+.logos-track.js-glide{animation:none!important;will-change:transform}
+@media (max-width:760px){.logos{touch-action:pan-y}}
+@media (max-width:760px) and (prefers-reduced-motion:reduce){.logos-track{animation:logoGlide 30s linear infinite!important}}
 .logo-word{font-family:var(--font-display);font-weight:800;font-size:clamp(17px,1.7vw,23px);letter-spacing:-.01em;color:#fff;white-space:nowrap}
 .dlg-docs:empty,.dlg-tt:empty{display:none}
 .dlg-docs .label{display:block;margin:10px 0 10px}
@@ -592,7 +614,7 @@ section{position:relative}
 .dlg-meta dd{margin:0;font-size:14px;color:var(--text)}
 .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;margin:0 0 36px}
 .metrics[hidden]{display:none}
-.metric-num{display:block;font-family:var(--font-display);font-stretch:100%;font-weight:800;font-size:clamp(24px,2.4vw,32px);line-height:1.05;color:var(--accent)}
+.metric-num{font-variant-numeric:tabular-nums;display:block;font-family:var(--font-display);font-stretch:100%;font-weight:800;font-size:clamp(24px,2.4vw,32px);line-height:1.05;color:var(--accent)}
 .metric-label{display:block;font-size:14px;color:var(--text-soft);margin-top:6px;line-height:1.4}
 .dlg-sub{display:block;margin:0 0 14px}
 .dlg-list{margin:0 0 32px;padding:0;list-style:none;display:grid;gap:12px}
@@ -744,6 +766,7 @@ html[data-page="home"] .to-top{bottom:80px}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .stat:nth-child(3){padding-left:0;border-left:0}
   .stat:nth-child(n+3){border-top:1px solid var(--line)}
+  .stat:nth-child(5){grid-column:1/-1;padding-left:0;border-left:0}
 }
 @media (max-width:960px){
 }
@@ -802,7 +825,7 @@ html[data-page="home"] .to-top{bottom:80px}
   .facts{grid-template-columns:1fr}
   .stat{padding:14px 12px 14px 0}
   .stat + .stat{padding-left:12px}
-  .stat:nth-child(3){padding-left:0}
+  .stat:nth-child(3),.stat:nth-child(5){padding-left:0}
   .stat-label{font-size:12px;line-height:1.4;margin-top:6px}
   .stat-num{font-size:24px;font-size:clamp(19px,6.2cqi,26px);font-stretch:100%}
   .dlg-meta,.metrics{grid-template-columns:1fr 1fr}
@@ -867,10 +890,13 @@ html[data-page="home"] .to-top{bottom:80px}
         <a href="#kontakt" class="nav-cta"><span data-i18n="nav.contact">Kontakt</span></a>
         <button type="button" class="nav-lang lang-toggle" id="nav-lang" aria-label="Bytt språk" data-i18n-aria="aria.switchLang"></button>
       </nav>
+      <div class="hdr-right">
       <div class="lang" role="group" aria-label="Velg språk" data-i18n-aria="aria.lang">
         <button type="button" class="lang-toggle" id="hdr-lang" aria-label="Bytt språk" data-i18n-aria="aria.switchLang"></button>
         <button class="lang-btn" type="button" data-lang="no" lang="no" aria-pressed="true" title="Norsk"><svg class="flag" viewBox="0 0 22 16" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="22" height="16" fill="#BA0C2F"/><rect x="6" width="4" height="16" fill="#fff"/><rect y="6" width="22" height="4" fill="#fff"/><rect x="7" width="2" height="16" fill="#00205B"/><rect y="7" width="22" height="2" fill="#00205B"/></svg><span class="code">NO</span><span class="sr">Norsk</span></button>
         <button class="lang-btn" type="button" data-lang="en" lang="en" aria-pressed="false" title="English"><svg class="flag" viewBox="0 0 19 13" aria-hidden="true" preserveAspectRatio="xMidYMid slice"><rect width="19" height="13" fill="#B22234"/><rect y="1" width="19" height="1" fill="#fff"/><rect y="3" width="19" height="1" fill="#fff"/><rect y="5" width="19" height="1" fill="#fff"/><rect y="7" width="19" height="1" fill="#fff"/><rect y="9" width="19" height="1" fill="#fff"/><rect y="11" width="19" height="1" fill="#fff"/><rect width="7.6" height="7" fill="#3C3B6E"/><g fill="#fff"><circle cx="0.63" cy="0.45" r=".26"/><circle cx="1.90" cy="0.45" r=".26"/><circle cx="3.17" cy="0.45" r=".26"/><circle cx="4.44" cy="0.45" r=".26"/><circle cx="5.71" cy="0.45" r=".26"/><circle cx="6.98" cy="0.45" r=".26"/><circle cx="1.27" cy="1.22" r=".26"/><circle cx="2.54" cy="1.22" r=".26"/><circle cx="3.81" cy="1.22" r=".26"/><circle cx="5.08" cy="1.22" r=".26"/><circle cx="6.35" cy="1.22" r=".26"/><circle cx="0.63" cy="1.98" r=".26"/><circle cx="1.90" cy="1.98" r=".26"/><circle cx="3.17" cy="1.98" r=".26"/><circle cx="4.44" cy="1.98" r=".26"/><circle cx="5.71" cy="1.98" r=".26"/><circle cx="6.98" cy="1.98" r=".26"/><circle cx="1.27" cy="2.75" r=".26"/><circle cx="2.54" cy="2.75" r=".26"/><circle cx="3.81" cy="2.75" r=".26"/><circle cx="5.08" cy="2.75" r=".26"/><circle cx="6.35" cy="2.75" r=".26"/><circle cx="0.63" cy="3.51" r=".26"/><circle cx="1.90" cy="3.51" r=".26"/><circle cx="3.17" cy="3.51" r=".26"/><circle cx="4.44" cy="3.51" r=".26"/><circle cx="5.71" cy="3.51" r=".26"/><circle cx="6.98" cy="3.51" r=".26"/><circle cx="1.27" cy="4.28" r=".26"/><circle cx="2.54" cy="4.28" r=".26"/><circle cx="3.81" cy="4.28" r=".26"/><circle cx="5.08" cy="4.28" r=".26"/><circle cx="6.35" cy="4.28" r=".26"/><circle cx="0.63" cy="5.04" r=".26"/><circle cx="1.90" cy="5.04" r=".26"/><circle cx="3.17" cy="5.04" r=".26"/><circle cx="4.44" cy="5.04" r=".26"/><circle cx="5.71" cy="5.04" r=".26"/><circle cx="6.98" cy="5.04" r=".26"/><circle cx="1.27" cy="5.81" r=".26"/><circle cx="2.54" cy="5.81" r=".26"/><circle cx="3.81" cy="5.81" r=".26"/><circle cx="5.08" cy="5.81" r=".26"/><circle cx="6.35" cy="5.81" r=".26"/><circle cx="0.63" cy="6.57" r=".26"/><circle cx="1.90" cy="6.57" r=".26"/><circle cx="3.17" cy="6.57" r=".26"/><circle cx="4.44" cy="6.57" r=".26"/><circle cx="5.71" cy="6.57" r=".26"/><circle cx="6.98" cy="6.57" r=".26"/></g></svg><span class="code">EN</span><span class="sr">English</span></button>
+      </div>
+        <a class="top-cta" href="#kontakt"><span data-i18n="nav.contact">Kontakt</span></a>
       </div>
   </div>
 </header>
@@ -894,13 +920,6 @@ html[data-page="home"] .to-top{bottom:80px}
         <svg class="ask-arrow ask-m" viewBox="0 0 100 100" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M44 12C72 0 98 32 86 86"/><path vector-effect="non-scaling-stroke" d="M99.2 72.4L86 86L78.3 68.6"/></svg>
         <button class="ask-btn" type="button" id="chat-fab" aria-controls="chat-panel" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"/><circle cx="8" cy="12" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.25" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1.25" fill="currentColor" stroke="none"/></svg><span data-i18n="chat.fab">Spør meg</span></button>
       </div>
-      <ul class="hero-nav">
-        <li><a href="index.html#arbeid" data-i18n="nav.work">Arbeid</a></li>
-        <li><a href="tjenester.html" data-i18n="nav.svc">Tjenester</a></li>
-        <li><a href="anbefalinger.html" data-i18n="nav.recs">Anbefalinger</a></li>
-        <li><a href="om-meg.html" data-i18n="nav.about">Om meg</a></li>
-        <li><a href="#kontakt" class="hero-cta" data-i18n="nav.contact">Kontakt</a></li>
-      </ul>
     </div>
   </section>
 
@@ -911,16 +930,17 @@ html[data-page="home"] .to-top{bottom:80px}
         <h2 class="sr" id="arbeid-tittel" data-i18n-html="work.title">Utvalgte case</h2>
       </div>
       <div class="logos" aria-label="Har samarbeidet med" data-i18n-aria="logos.label">
-        <div class="logos-track"><ul><li><a href="#case-ride-for-wishes" data-case="ride-for-wishes" aria-label="Make-A-Wish: se caset"><img src="assets/img/logos/make-a-wish.png" alt="Make-A-Wish" loading="lazy"></a></li><li class="lg-big"><a href="#case-m40" data-case="m40" aria-label="M40 Studios: se caset"><img src="assets/img/logos/m40.png" alt="M40 Studios" loading="lazy"></a></li><li class="lg-big"><a href="#case-kristiania" data-case="kristiania" aria-label="Høyskolen Kristiania: se caset"><img src="assets/img/logos/kristiania.png" alt="Høyskolen Kristiania" loading="lazy"></a></li><li class="lg-big"><a href="#case-punkt-oslo" data-case="punkt-oslo" aria-label="Punkt Oslo: se caset"><img src="assets/img/logos/punkt-oslo.png" alt="Punkt Oslo" loading="lazy"></a></li><li class="lg-big"><a href="#case-kraft" data-case="kraft" aria-label="KRAFT Collective: se caset"><img src="assets/img/logos/kraft.png" alt="KRAFT Collective" loading="lazy"></a></li><li class="lg-sm"><a href="#case-knytt" data-case="knytt" aria-label="Knytt: se caset"><img src="assets/img/logos/knytt.png" alt="Knytt" loading="lazy"></a></li></ul></div>
+        <div class="logos-track"><ul><li><a href="#case-ride-for-wishes" data-case="ride-for-wishes" aria-label="Make-A-Wish: se caset"><img src="assets/img/logos/make-a-wish.png" alt="Make-A-Wish" loading="lazy"></a></li><li class="lg-big"><a href="#case-knytt" data-case="knytt" aria-label="NoHo Norway: se Knytt-caset"><img src="assets/img/logos/noho.png" alt="NoHo Norway" loading="lazy"></a></li><li><a href="#case-knytt" data-case="knytt" aria-label="Mesh Community: se Knytt-caset"><img src="assets/img/logos/mesh.png" alt="Mesh Community" loading="lazy"></a></li><li class="lg-big"><a href="#case-kristiania" data-case="kristiania" aria-label="Høyskolen Kristiania: se caset"><img src="assets/img/logos/kristiania.png" alt="Høyskolen Kristiania" loading="lazy"></a></li><li class="lg-big"><a href="#case-punkt-oslo" data-case="punkt-oslo" aria-label="Punkt Oslo: se caset"><img src="assets/img/logos/punkt-oslo.png" alt="Punkt Oslo" loading="lazy"></a></li><li class="lg-big"><a href="#case-m40" data-case="m40" aria-label="M40 Studios: se caset"><img src="assets/img/logos/m40.png" alt="M40 Studios" loading="lazy"></a></li><li class="lg-big"><a href="#case-kraft" data-case="kraft" aria-label="KRAFT Collective: se caset"><img src="assets/img/logos/kraft.png" alt="KRAFT Collective" loading="lazy"></a></li><li class="lg-sm"><a href="#case-knytt" data-case="knytt" aria-label="Knytt: se caset"><img src="assets/img/logos/knytt.png" alt="Knytt" loading="lazy"></a></li><li><a href="#case-knytt" data-case="knytt" aria-label="SiO: se Knytt-caset"><img src="assets/img/logos/sio.png" alt="SiO" loading="lazy"></a></li></ul></div>
       </div>
       <ul class="cases" id="cases"></ul>
       <div class="work-stats" id="resultater">
       <h3 class="stats-title reveal" id="resultater-tittel" data-i18n="stats.title">Resultater</h3>
       <div class="stats" aria-label="Resultater i tall" data-i18n-aria="aria.stats">
-        <div class="stat reveal"><span class="stat-num" data-count="863000" data-suffix="+">863 000+</span><span class="stat-label" data-i18n="stat.1">visninger på TikTok for Mufano på 4 videoer</span></div>
+        <div class="stat reveal"><span class="stat-num" data-count="944000" data-suffix="+">944 000+</span><span class="stat-label" data-i18n="stat.1">visninger på TikTok for Mufano og M40 Studios</span></div>
         <div class="stat reveal" style="--d:.08s"><span class="stat-num"><span data-count="100000" data-suffix="+">100 000+</span><small data-i18n="stat.2.unit">kr</small></span><span class="stat-label" data-i18n="stat.2">i salg av studioleie for M40 Studios</span></div>
         <div class="stat reveal" style="--d:.16s"><span class="stat-num"><span data-count="46000">46 000</span><small>USD</small></span><span class="stat-label" data-i18n="stat.3">samlet inn til Make-A-Wish med NOT Management</span></div>
         <div class="stat reveal" style="--d:.24s"><span class="stat-num" data-count="25" data-suffix=" + 150">25 + 150</span><span class="stat-label" data-i18n="stat.4">videoer og bilder i innholdsbanken til Punkt Oslo</span></div>
+        <div class="stat reveal" style="--d:.32s"><span class="stat-num" data-count="200" data-suffix="+">200+</span><span class="stat-label" data-i18n="stat.5">videoer laget med innholdssystemer og strategier</span></div>
       </div>
       </div>
       <div class="more-wrap"><button type="button" class="more-btn" id="more-btn" aria-controls="cases" aria-expanded="false"><span data-i18n="work.more">Se mer</span></button></div>
@@ -1198,15 +1218,15 @@ const I18N = {
     'facts.edu':'Utdanning', 'facts.edu.v':'Bachelor i digital markedsføring, Høyskolen Kristiania (2024–2027)',
     'stats.title':'Resultater', 'aria.menuBtn':'Meny', 'work.more':'Se mer', 'work.less':'Se mindre', 'dlg.full':'Fullskjerm', 'zoom.close':'Lukk', 'zoom.hint':'Klyp, dobbelttrykk eller klikk for å zoome', 'dlg.previmg':'Forrige bilde', 'dlg.nextimg':'Neste bilde', 'brand.sub':'Portefølje', 'work.school':'Skolearbeid', 'dlg.slide':'Vis', 'facts.biz':'Eget foretak', 'facts.biz.v':'Rams Creative, frilans markedsføring og videoredigering',
     'facts.tools':'Verktøy', 'facts.web':'Analyse og web',
-    'stat.1':'visninger på TikTok for Mufano på 4 videoer', 'stat.2':'i salg av studioleie for M40 Studios', 'stat.2.unit':'kr',
-    'stat.3':'samlet inn til Make-A-Wish med NOT Management', 'stat.4':'videoer og bilder i innholdsbanken til Punkt Oslo', 'cookie.aria':'Om cookies', 'cookie.title':'Cookies', 'cookie.text':'Siden bruker ingen sporings- eller reklamecookies. Godtar du, huskes språkvalget ditt lokalt i nettleseren. Avviser du, lagres ingenting.', 'cookie.ok':'Godta alle', 'cookie.no':'Avvis alle',
+    'stat.1':'visninger på TikTok for Mufano og M40 Studios', 'stat.2':'i salg av studioleie for M40 Studios', 'stat.2.unit':'kr',
+    'stat.3':'samlet inn til Make-A-Wish med NOT Management', 'stat.5':'videoer laget med innholdssystemer og strategier', 'stat.4':'videoer og bilder i innholdsbanken til Punkt Oslo', 'cookie.aria':'Om cookies', 'cookie.title':'Cookies', 'cookie.text':'Siden bruker ingen sporings- eller reklamecookies. Godtar du, huskes språkvalget ditt lokalt i nettleseren. Avviser du, lagres ingenting.', 'cookie.ok':'Godta alle', 'cookie.no':'Avvis alle',
     'work.title':'Utvalgte case', 'work.lead':'Et utvalg av innhold og kampanjer jeg har laget, fra idé til ferdig post. Trykk på et case for å se video, tall og hva jeg gjorde.',
     'contact.title':'La oss ta en prat', 'contact.lead':'Har du en ledig stilling, et prosjekt eller bare lyst på en kaffe? Send meg en melding, så svarer jeg innen kort tid.',
     'contact.phone':'Telefon · ', 'contact.portfolio':'Portefølje · ', 'contact.open':'Tilgjengelig for nye roller',
     'foot.thanks':'Takk for at du tok deg tid',
     'foot.note':'© 2026 Daniel Ramslien · Rams Creative (Ramslien Creative ENK) · Org.nr. 935 128 986 · Referanser oppgis på forespørsel',
     'dlg.close':'Lukk case', 'dlg.did':'Hva jeg gjorde', 'dlg.thumbs':'Velg bilde eller video',
-    'dlg.client':'Kunde', 'dlg.role':'Rolle', 'dlg.period':'Periode', 'dlg.tags':'Kanaler og fag', 'dlg.docs':'Dokumenter', 'dlg.tiktok':'TikTok-videoene', 'dlg.gal':'Bilder fra nettsiden', 'contact.short':'Kontakt:', 'refs.cv':'CV og referanser oppgis på forespørsel.', 'chat.l.work':'Se arbeidet mitt', 'chat.l.about':'Les mer om meg', 'chat.l.cases':'Se alle casene', 'chat.l.m40':'Åpne M40-caset', 'chat.l.contact':'Gå til kontakt', 'chat.l.k':'Kontakt', 'chat.l.svc':'Se tjenestene', 'chat.l.punkt':'Se Punkt Oslo-caset', 'chat.l.kraft':'Se KRAFT-caset', 'chat.l.recs':'Les anbefalingene', 'chat.l.tools':'Se verktøyene', 'chat.l.mail':'Send e-post', 'chat.fab':'Spør meg', 'chat.title':'Spør meg', 'chat.sub':'Q&A', 'chat.hello':'Hei! Her har jeg svart på det jeg ofte får spørsmål om. Trykk på et spørsmål under.', 'chat.q1':'Hvordan jobber du?', 'chat.a1':'Jeg starter alltid med menneskene på andre siden av skjermen: Hva får dem til å stoppe opp, le eller dele videre?\n\nJeg tar ansvar for hele løpet, fra idé og innholdsplan til filming, klipp og publisering. Etterpå måler jeg hva som faktisk virker. Jeg bruker Claude Code for å effektivisere arbeidet mitt: I stedet for å hoppe mellom Meta og TikTok Insights, GA4 og Looker Studio samler jeg tallene fra alle kanalene på ett sted, og ser raskt hva som fungerer og hva som bør justeres.', 'chat.q2':'Hvilke resultater har du skapt?', 'chat.a2':'Noen eksempler:\n- M40 Studios: 100 000 kr+ i salg av studioleie og 20 faste kunder, med 100 % organisk innhold.\n- Mufano: 863 000+ visninger og 9,1 % engasjementsrate på fire TikTok-videoer, uten annonser.\n- NOT x Make-A-Wish: Med i teamet bak en innsamlingskampanje som samlet inn 46 000 USD.\n- Knytt: Bygget en nettside med nettbutikk som fikk 100 i SEO-score.', 'chat.q3':'Hvorfor bør vi ansette deg?', 'chat.a3':'Jeg kombinerer kreativ innholdsproduksjon med forretningsforståelse: Jeg lager innhold folk faktisk ser og deler, og kobler det til salg og målbare resultater.\n\nJeg har jobbet med alt fra influensere og eventsteder til en internasjonal innsamlingskampanje. Gjennom eget foretak er jeg vant til å ta ansvar og jobbe tett med kunder.', 'chat.q4':'Hvilke tjenester tilbyr du?', 'chat.a4':'Gjennom Rams Creative tilbyr jeg:\n- Innhold til sosiale medier\n- Strategi og kampanjer\n- Betalt annonsering på Meta, Google og TikTok\n- Eventdekning med innholdsbank\n- Videoredigering\n- Enkle nettsider\n\nDenne nettsiden har jeg laget selv.', 'chat.q5':'Filmer og redigerer du selv?', 'chat.a5':'Ja. Jeg filmer mest med mobil, som passer godt til sosiale medier, men plukker gjerne opp et kamera når prosjektet trenger det.\n\nJeg klipper alt selv, mest i CapCut og Premiere Pro. Noen eksempler:\n- 15 videoer på stedet under Arendalsuka for Punkt Oslo\n- En filmatisk recap-video for KRAFT Collective\n- TikTok-videoene for Mufano', 'chat.q6':'Hvordan er du å samarbeide med?', 'chat.a6':'Det får andre svare på: Anbefalingene mine beskriver meg som pålitelig, positiv og løsningsorientert.\n\nMitt løfte er å sette kunden og resultatene foran mine egne behov.', 'chat.q7':'Hvilke verktøy bruker du?', 'chat.a7':'- Avansert: Claude Code, CapCut, Canva, Premiere Pro, Meta & TikTok Insights og Google Workspace.\n- God: GA4, Hotjar, Looker Studio, Google Search Console, Meta Ads, SEO, Tripletex, WordPress og Elementor.\n- Grunnleggende: DaVinci Resolve, Photoshop og Illustrator.', 'chat.q8':'Hvordan kan vi ta kontakt?', 'chat.a8':'Send en e-post til danielramslien@gmail.com eller ring +47 911 68 076. Du finner meg også på LinkedIn.\n\nCV og referanser får du gjerne på forespørsel. Jeg er heller ikke vanskelig å be ut på en kaffe.', 'ig.likes':'likerklikk', 'logos.label':'Har samarbeidet med', 'dlg.tools':'Verktøy',
+    'dlg.client':'Kunde', 'dlg.role':'Rolle', 'dlg.period':'Periode', 'dlg.tags':'Kanaler og fag', 'dlg.docs':'Dokumenter', 'dlg.tiktok':'TikTok-videoene', 'dlg.gal':'Bilder fra nettsiden', 'contact.short':'Kontakt:', 'refs.cv':'CV og referanser oppgis på forespørsel.', 'chat.l.work':'Se arbeidet mitt', 'chat.l.about':'Les mer om meg', 'chat.l.cases':'Se alle casene', 'chat.l.m40':'Åpne M40-caset', 'chat.l.contact':'Gå til kontakt', 'chat.l.k':'Kontakt', 'chat.l.svc':'Se tjenestene', 'chat.l.punkt':'Se Punkt Oslo-caset', 'chat.l.kraft':'Se KRAFT-caset', 'chat.l.recs':'Les anbefalingene', 'chat.l.tools':'Se verktøyene', 'chat.l.mail':'Send e-post', 'chat.fab':'Spør meg', 'chat.title':'Spør meg', 'chat.sub':'Q&A', 'chat.hello':'Hei! Her har jeg svart på det jeg ofte får spørsmål om. Trykk på et spørsmål under.', 'chat.q1':'Hvordan jobber du?', 'chat.a1':'Jeg starter alltid med menneskene på andre siden av skjermen: Hva får dem til å stoppe opp, le eller dele videre?\n\nJeg tar ansvar for hele løpet, fra idé og innholdsplan til filming, klipp og publisering. Etterpå måler jeg hva som faktisk virker. Jeg bruker Claude Code for å effektivisere arbeidet mitt: I stedet for å hoppe mellom Meta og TikTok Insights, GA4 og Looker Studio samler jeg tallene fra alle kanalene på ett sted, og ser raskt hva som fungerer og hva som bør justeres.', 'chat.q2':'Hvilke resultater har du skapt?', 'chat.a2':'Noen eksempler:\n- M40 Studios: 100 000 kr+ i salg av studioleie og 20 faste kunder, med 100 % organisk innhold.\n- Mufano: 886 000+ visninger på fem TikTok-videoer og 9,1 % engasjementsrate, uten annonser.\n- NOT x Make-A-Wish: Med i teamet bak en innsamlingskampanje som samlet inn 46 000 USD.\n- Knytt: Bygget en nettside med nettbutikk som fikk 100 i SEO-score.', 'chat.q3':'Hvorfor bør vi ansette deg?', 'chat.a3':'Jeg kombinerer kreativ innholdsproduksjon med forretningsforståelse: Jeg lager innhold folk faktisk ser og deler, og kobler det til salg og målbare resultater.\n\nJeg har jobbet med alt fra influensere og eventsteder til en internasjonal innsamlingskampanje. Gjennom eget foretak er jeg vant til å ta ansvar og jobbe tett med kunder.', 'chat.q4':'Hvilke tjenester tilbyr du?', 'chat.a4':'Gjennom Rams Creative tilbyr jeg:\n- Innhold til sosiale medier\n- Strategi og kampanjer\n- Betalt annonsering på Meta, Google og TikTok\n- Eventdekning med innholdsbank\n- Videoredigering\n- Enkle nettsider\n\nDenne nettsiden har jeg laget selv.', 'chat.q5':'Filmer og redigerer du selv?', 'chat.a5':'Ja. Jeg filmer mest med mobil, som passer godt til sosiale medier, men plukker gjerne opp et kamera når prosjektet trenger det.\n\nJeg klipper alt selv, mest i CapCut og Premiere Pro. Noen eksempler:\n- 15 videoer på stedet under Arendalsuka for Punkt Oslo\n- En filmatisk recap-video for KRAFT Collective\n- TikTok-videoene for Mufano', 'chat.q6':'Hvordan er du å samarbeide med?', 'chat.a6':'Det får andre svare på: Anbefalingene mine beskriver meg som pålitelig, positiv og løsningsorientert.\n\nMitt løfte er å sette kunden og resultatene foran mine egne behov.', 'chat.q7':'Hvilke verktøy bruker du?', 'chat.a7':'- Avansert: Claude Code, CapCut, Canva, Premiere Pro, Meta & TikTok Insights og Google Workspace.\n- God: GA4, Hotjar, Looker Studio, Google Search Console, Meta Ads, SEO, Tripletex, WordPress og Elementor.\n- Grunnleggende: DaVinci Resolve, Photoshop og Illustrator.', 'chat.q8':'Hvordan kan vi ta kontakt?', 'chat.a8':'Send en e-post til danielramslien@gmail.com eller ring +47 911 68 076. Du finner meg også på LinkedIn.\n\nCV og referanser får du gjerne på forespørsel. Jeg er heller ikke vanskelig å be ut på en kaffe.', 'ig.likes':'likerklikk', 'logos.label':'Har samarbeidet med', 'dlg.tools':'Verktøy',
     'card.video':'Video', 'card.images':'Bilder', 'card.view':'Se case', 'card.for':'for',
     'nav.refs':'Attester', 'refs.more':'Se flere', 'refs.less':'Se færre', 'about.more':'Les mer', 'about.less':'Les mindre', 'card.next':'Neste bilde', 'card.prev':'Forrige bilde', 'refs.title':'Attester', 'refs.lead':'Hele dokumentene. Trykk på en attest for å lese den.', 'refs.note':'Fødselsdato og adresse er sladdet.',
     'refs.close':'Lukk attest', 'refs.view':'Se attest fra',
@@ -1231,15 +1251,15 @@ const I18N = {
     'facts.edu':'Education', 'facts.edu.v':'Bachelor’s in Digital Marketing, Kristiania University of Applied Sciences (2024–2027)',
     'stats.title':'Results', 'aria.menuBtn':'Menu', 'work.more':'See more', 'work.less':'See less', 'dlg.full':'Fullscreen', 'zoom.close':'Close', 'zoom.hint':'Pinch, double-tap or click to zoom', 'dlg.previmg':'Previous image', 'dlg.nextimg':'Next image', 'brand.sub':'Portfolio', 'work.school':'Coursework', 'dlg.slide':'Show', 'facts.biz':'Own business', 'facts.biz.v':'Rams Creative, freelance marketing and video editing',
     'facts.tools':'Tools', 'facts.web':'Analytics and web',
-    'stat.1':'views on TikTok for Mufano across 4 videos', 'stat.2':'in studio rental sales for M40 Studios', 'stat.2.unit':'NOK',
-    'stat.3':'raised for Make-A-Wish with NOT Management', 'stat.4':'videos and photos in Punkt Oslo’s content bank', 'cookie.aria':'About cookies', 'cookie.title':'Cookies', 'cookie.text':'This site uses no tracking or advertising cookies. If you accept, your language choice is remembered locally in your browser. If you reject, nothing is stored.', 'cookie.ok':'Accept all', 'cookie.no':'Reject all',
+    'stat.1':'views on TikTok for Mufano and M40 Studios', 'stat.2':'in studio rental sales for M40 Studios', 'stat.2.unit':'NOK',
+    'stat.3':'raised for Make-A-Wish with NOT Management', 'stat.5':'videos made with content systems and strategies', 'stat.4':'videos and photos in Punkt Oslo’s content bank', 'cookie.aria':'About cookies', 'cookie.title':'Cookies', 'cookie.text':'This site uses no tracking or advertising cookies. If you accept, your language choice is remembered locally in your browser. If you reject, nothing is stored.', 'cookie.ok':'Accept all', 'cookie.no':'Reject all',
     'work.title':'Selected work', 'work.lead':'A selection of content and campaigns I’ve made, from idea to finished post. Tap a case to see video, numbers and what I did.',
     'contact.title':'Let’s talk', 'contact.lead':'Have an open position, a project, or just fancy a coffee? Send me a message and I’ll get back to you shortly.',
     'contact.phone':'Phone · ', 'contact.portfolio':'Portfolio · ', 'contact.open':'Open to new roles',
     'foot.thanks':'Thanks for your time',
     'foot.note':'© 2026 Daniel Ramslien · Rams Creative (Ramslien Creative ENK) · Org. no. 935 128 986 · References available on request',
     'dlg.close':'Close case', 'dlg.did':'What I did', 'dlg.thumbs':'Choose image or video',
-    'dlg.client':'Client', 'dlg.role':'Role', 'dlg.period':'Period', 'dlg.tags':'Channels and skills', 'dlg.docs':'Documents', 'dlg.tiktok':'The TikTok videos', 'dlg.gal':'Images from the website', 'contact.short':'Contact:', 'refs.cv':'CV and references are available on request.', 'chat.l.work':'See my work', 'chat.l.about':'Read more about me', 'chat.l.cases':'See all cases', 'chat.l.m40':'Open the M40 case', 'chat.l.contact':'Go to contact', 'chat.l.k':'Contact', 'chat.l.svc':'See the services', 'chat.l.punkt':'See the Punkt Oslo case', 'chat.l.kraft':'See the KRAFT case', 'chat.l.recs':'Read the recommendations', 'chat.l.tools':'See the tools', 'chat.l.mail':'Send an email', 'chat.fab':'Ask me', 'chat.title':'Ask me', 'chat.sub':'Q&A', 'chat.hello':'Hi! Here are my answers to the questions I get asked most. Tap a question below.', 'chat.q1':'How do you work?', 'chat.a1':'I always start with the people on the other side of the screen: What makes them stop, laugh or share?\n\nI own the whole process, from idea and content plan to filming, editing and publishing. Afterwards I measure what actually works. I use Claude Code to work more efficiently: Instead of jumping between Meta and TikTok Insights, GA4 and Looker Studio, I bring the numbers from every channel together in one place and quickly see what works and what should be adjusted.', 'chat.q2':'What results have you delivered?', 'chat.a2':'A few examples:\n- M40 Studios: NOK 100,000+ in studio rental sales and 20 regular clients, with 100% organic content.\n- Mufano: 863,000+ views and a 9.1% engagement rate on four TikTok videos, with no ads.\n- NOT x Make-A-Wish: Part of the team behind a fundraising campaign that raised USD 46,000.\n- Knytt: Built a website with an online store that reached an SEO score of 100.', 'chat.q3':'Why should we hire you?', 'chat.a3':'I combine creative content production with business understanding: I make content people actually watch and share, and tie it to sales and measurable results.\n\nI have worked with everything from influencers and event venues to an international fundraising campaign. Running my own company has made me used to taking ownership and working closely with clients.', 'chat.q4':'Which services do you offer?', 'chat.a4':'Through Rams Creative I offer:\n- Social media content\n- Strategy and campaigns\n- Paid advertising on Meta, Google and TikTok\n- Event coverage with a content library\n- Video editing\n- Simple websites\n\nI built this website myself.', 'chat.q5':'Do you film and edit yourself?', 'chat.a5':'Yes. I mostly film on my phone, which works well for social media, but I am happy to pick up a camera when the project calls for it.\n\nI edit everything myself, mostly in CapCut and Premiere Pro. A few examples:\n- 15 videos on site at Arendalsuka for Punkt Oslo\n- A cinematic recap video for KRAFT Collective\n- The TikTok videos for Mufano', 'chat.q6':'What are you like to work with?', 'chat.a6':'I will let others answer that: My recommendations describe me as reliable, positive and solution-oriented.\n\nMy promise is to put the client and the results ahead of my own needs.', 'chat.q7':'Which tools do you use?', 'chat.a7':'- Advanced: Claude Code, CapCut, Canva, Premiere Pro, Meta & TikTok Insights and Google Workspace.\n- Good: GA4, Hotjar, Looker Studio, Google Search Console, Meta Ads, SEO, Tripletex, WordPress and Elementor.\n- Basic: DaVinci Resolve, Photoshop and Illustrator.', 'chat.q8':'How can we get in touch?', 'chat.a8':'Email danielramslien@gmail.com or call +47 911 68 076. You can also find me on LinkedIn.\n\nMy CV and references are available on request. I am not hard to invite out for a coffee either.', 'ig.likes':'likes', 'logos.label':'Worked with', 'dlg.tools':'Tools',
+    'dlg.client':'Client', 'dlg.role':'Role', 'dlg.period':'Period', 'dlg.tags':'Channels and skills', 'dlg.docs':'Documents', 'dlg.tiktok':'The TikTok videos', 'dlg.gal':'Images from the website', 'contact.short':'Contact:', 'refs.cv':'CV and references are available on request.', 'chat.l.work':'See my work', 'chat.l.about':'Read more about me', 'chat.l.cases':'See all cases', 'chat.l.m40':'Open the M40 case', 'chat.l.contact':'Go to contact', 'chat.l.k':'Contact', 'chat.l.svc':'See the services', 'chat.l.punkt':'See the Punkt Oslo case', 'chat.l.kraft':'See the KRAFT case', 'chat.l.recs':'Read the recommendations', 'chat.l.tools':'See the tools', 'chat.l.mail':'Send an email', 'chat.fab':'Ask me', 'chat.title':'Ask me', 'chat.sub':'Q&A', 'chat.hello':'Hi! Here are my answers to the questions I get asked most. Tap a question below.', 'chat.q1':'How do you work?', 'chat.a1':'I always start with the people on the other side of the screen: What makes them stop, laugh or share?\n\nI own the whole process, from idea and content plan to filming, editing and publishing. Afterwards I measure what actually works. I use Claude Code to work more efficiently: Instead of jumping between Meta and TikTok Insights, GA4 and Looker Studio, I bring the numbers from every channel together in one place and quickly see what works and what should be adjusted.', 'chat.q2':'What results have you delivered?', 'chat.a2':'A few examples:\n- M40 Studios: NOK 100,000+ in studio rental sales and 20 regular clients, with 100% organic content.\n- Mufano: 886,000+ views on five TikTok videos and a 9.1% engagement rate, with no ads.\n- NOT x Make-A-Wish: Part of the team behind a fundraising campaign that raised USD 46,000.\n- Knytt: Built a website with an online store that reached an SEO score of 100.', 'chat.q3':'Why should we hire you?', 'chat.a3':'I combine creative content production with business understanding: I make content people actually watch and share, and tie it to sales and measurable results.\n\nI have worked with everything from influencers and event venues to an international fundraising campaign. Running my own company has made me used to taking ownership and working closely with clients.', 'chat.q4':'Which services do you offer?', 'chat.a4':'Through Rams Creative I offer:\n- Social media content\n- Strategy and campaigns\n- Paid advertising on Meta, Google and TikTok\n- Event coverage with a content library\n- Video editing\n- Simple websites\n\nI built this website myself.', 'chat.q5':'Do you film and edit yourself?', 'chat.a5':'Yes. I mostly film on my phone, which works well for social media, but I am happy to pick up a camera when the project calls for it.\n\nI edit everything myself, mostly in CapCut and Premiere Pro. A few examples:\n- 15 videos on site at Arendalsuka for Punkt Oslo\n- A cinematic recap video for KRAFT Collective\n- The TikTok videos for Mufano', 'chat.q6':'What are you like to work with?', 'chat.a6':'I will let others answer that: My recommendations describe me as reliable, positive and solution-oriented.\n\nMy promise is to put the client and the results ahead of my own needs.', 'chat.q7':'Which tools do you use?', 'chat.a7':'- Advanced: Claude Code, CapCut, Canva, Premiere Pro, Meta & TikTok Insights and Google Workspace.\n- Good: GA4, Hotjar, Looker Studio, Google Search Console, Meta Ads, SEO, Tripletex, WordPress and Elementor.\n- Basic: DaVinci Resolve, Photoshop and Illustrator.', 'chat.q8':'How can we get in touch?', 'chat.a8':'Email danielramslien@gmail.com or call +47 911 68 076. You can also find me on LinkedIn.\n\nMy CV and references are available on request. I am not hard to invite out for a coffee either.', 'ig.likes':'likes', 'logos.label':'Worked with', 'dlg.tools':'Tools',
     'card.video':'Video', 'card.images':'Images', 'card.view':'View case', 'card.for':'for',
     'nav.refs':'References', 'refs.more':'See more', 'refs.less':'See fewer', 'about.more':'Read more', 'about.less':'Read less', 'card.next':'Next image', 'card.prev':'Previous image', 'refs.title':'References', 'refs.lead':'The full documents. Tap a reference to read it.', 'refs.note':'Date of birth and address have been redacted. The documents are in Norwegian, except Open iT.',
     'refs.close':'Close reference', 'refs.view':'View reference from',
@@ -1264,21 +1284,21 @@ const CASES = [
       {type:'tiktok',id:'7607353046934375702',cap:{no:'TikTok-video 5 for Mufano',en:'TikTok video 5 for Mufano'}}
     ],
     t:{
-      no:{sub:'TikTok-innholdsstrategi', card:'Innholdsstrategi for låtlansering', title:'863 000 visninger, null kroner i annonser', client:'Mufano', clientDesc:'TikToker og influenser', period:'Jan. 2026 til nå',
-        role:'Markedsfører og veileder (via Rams Creative)', tags:['TikTok','Video'], result:'863 000+ visninger',
-        intro:'Fire TikTok-videoer for lanseringen av Mufanos egen låt, planlagt og produsert av meg.',
-        metrics:[['863 000+','visninger'],['9,1 %','engasjementsrate, over dobbelt så høy som plattformsnittet på ca. 4 %'],['78 000+','interaksjoner'],['1,8 %','delingsrate']],
-        bullets:['Planla og produserte fire TikTok-videoer for lanseringen av hans egen låt.',
-          'Videoene fikk 863 000+ visninger og 78 000+ interaksjoner: 57 000 likes, 15 900 delinger, 4 800 saves og 900 kommentarer.',
-          'Oppnådde 9,1 % engasjementsrate og 1,8 % delingsrate.',
+      no:{sub:'TikTok-innholdsstrategi', card:'Innholdsstrategi for låtlansering', title:'886 000 visninger, null kroner i annonser', client:'Mufano', clientDesc:'TikToker og influenser', period:'Jan. 2026 til nå',
+        role:'Markedsfører og veileder (via Rams Creative)', tags:['TikTok','Video'], result:'886 000+ visninger',
+        intro:'Fem TikTok-videoer for lanseringen av Mufanos egen låt, planlagt og produsert av meg.',
+        metrics:[['886 000+','visninger'],['9,1 %','engasjementsrate, over dobbelt så høy som plattformsnittet på ca. 4 %'],['78 000+','interaksjoner'],['1,8 %','delingsrate']],
+        bullets:['Planla og produserte fem TikTok-videoer for lanseringen av hans egen låt.',
+          'Videoene fikk 886 000+ visninger. De fire første fikk 78 000+ interaksjoner: 57 000 likes, 15 900 delinger, 4 800 saves og 900 kommentarer.',
+          'De fire første oppnådde 9,1 % engasjementsrate og 1,8 % delingsrate.',
           'Veileder Mufano i innholdsstrategi, publiseringsrytme og analyse, slik at han selv kan drive kanalene videre.']},
-      en:{sub:'TikTok content strategy', card:'Content strategy for a song launch', title:'863,000 views, zero spent on ads', client:'Mufano', clientDesc:'TikToker and influencer', period:'Jan 2026 to present',
-        role:'Marketer and mentor (via Rams Creative)', tags:['TikTok','Video'], result:'863,000+ views',
-        intro:'Four TikTok videos for the launch of Mufano’s own song, planned and produced by me.',
-        metrics:[['863,000+','views'],['9.1%','engagement rate, more than double the platform average of about 4%'],['78,000+','interactions'],['1.8%','share rate']],
-        bullets:['Planned and produced four TikTok videos for the launch of his own song.',
-          'The videos got 863,000+ views and 78,000+ interactions: 57,000 likes, 15,900 shares, 4,800 saves and 900 comments.',
-          'Achieved a 9.1% engagement rate and a 1.8% share rate.',
+      en:{sub:'TikTok content strategy', card:'Content strategy for a song launch', title:'886,000 views, zero spent on ads', client:'Mufano', clientDesc:'TikToker and influencer', period:'Jan 2026 to present',
+        role:'Marketer and mentor (via Rams Creative)', tags:['TikTok','Video'], result:'886,000+ views',
+        intro:'Five TikTok videos for the launch of Mufano’s own song, planned and produced by me.',
+        metrics:[['886,000+','views'],['9.1%','engagement rate, more than double the platform average of about 4%'],['78,000+','interactions'],['1.8%','share rate']],
+        bullets:['Planned and produced five TikTok videos for the launch of his own song.',
+          'The videos got 886,000+ views. The first four got 78,000+ interactions: 57,000 likes, 15,900 shares, 4,800 saves and 900 comments.',
+          'The first four achieved a 9.1% engagement rate and a 1.8% share rate.',
           'Mentor Mufano on content strategy, posting cadence and analytics, so he can run his channels on his own.']}
     }
   },
@@ -1370,9 +1390,11 @@ const CASES = [
       no:{sub:'Nettsidebygging, SEO og klipping', card:'Knytt.org', title:'Knytt: nettside, SEO og kommunikasjon', client:'Knytt SB', clientDesc:'Tidligere studentbedrift · Digitale verktøy', period:'September til desember 2025',
         role:'Kommunikasjonsleder og gründer', tags:['Nettside','SEO','Analyse','Partnerskap'], result:'SEO-score 100 · karakter A',
         intro:'Knytt var en studentbedrift som arrangerte lavterskel events for studenter og unge voksne i Oslo. Jeg ledet kommunikasjonen, bygget nettsiden med nettbutikk og målte hvordan den fungerte. Analysen leverte jeg som eksamen i Digitale verktøy.',
-        metrics:[['3','arrangementer'],['5','partnere'],['100','i SEO-score'],['A','karakter i Digitale verktøy']],
+        metrics:[['3','arrangementer'],['4','partnere'],['100','i SEO-score'],['A','karakter i Digitale verktøy']],
         bullets:['Ledet kommunikasjonen for studentbedriften, som arrangerte 3 events.',
-          'Sikret samarbeid med 5 partnere: NoHo Norway, Anker Studentbolig, Mesh Oslo, Punkt Oslo og SiO.',
+          'Sikret samarbeid med 4 partnere: NoHo Norway, Anker Studentbolig, Punkt Oslo og SiO.',
+          'Samarbeidet med NoHo Norway om lokaler til eventene, og annonserte eventene i samarbeid med SiO for å nå ut til studentene.',
+          'Hjalp også Mesh Community med å utvikle eventene sine, slik at flere unge talenter meldte seg på og møtte opp.',
           'Bygget knytt.org i WordPress med nettbutikk. Siden er nå tatt ned.',
           'Målte trafikk og brukeratferd i GA4, Hotjar og Looker Studio. Nettsiden endte på 62 % returnerende brukere, 82 % scroll depth og 100 i SEO-score.',
           'Leverte analysen som en videopresentasjon på rundt tolv minutter i Digitale verktøy, med karakter A.',
@@ -1380,9 +1402,11 @@ const CASES = [
       en:{sub:'Website building, SEO and editing', card:'Knytt.org', title:'Knytt: website, SEO and communication', client:'Knytt SB', clientDesc:'Former student company · Digital Tools', period:'Sep to Dec 2025',
         role:'Head of communications and founder', tags:['Website','SEO','Analytics','Partnerships'], result:'SEO score 100 · grade A',
         intro:'Knytt was a student company hosting low-threshold events for students and young adults in Oslo. I led communications, built the website with an online store and measured how it performed. I delivered the analysis as my exam in Digital Tools.',
-        metrics:[['3','events'],['5','partners'],['100','SEO score'],['A','grade in Digital Tools']],
+        metrics:[['3','events'],['4','partners'],['100','SEO score'],['A','grade in Digital Tools']],
         bullets:['Led communications for the student company, which hosted 3 events.',
-          'Secured partnerships with 5 partners: NoHo Norway, Anker Studentbolig, Mesh Oslo, Punkt Oslo and SiO.',
+          'Secured partnerships with 4 partners: NoHo Norway, Anker Studentbolig, Punkt Oslo and SiO.',
+          'Partnered with NoHo Norway on venues for the events, and promoted the events together with SiO to reach students.',
+          'Also helped Mesh Community develop their events, so more young talent signed up and showed up.',
           'Built knytt.org in WordPress with an online store. The site has since been taken down.',
           'Tracked traffic and user behavior in GA4, Hotjar and Looker Studio. The site ended at 62% returning users, 82% scroll depth and an SEO score of 100.',
           'Delivered the analysis as a twelve-minute video presentation in Digital Tools, graded A.',
@@ -1554,6 +1578,69 @@ const tr = key => (I18N[lang] && I18N[lang][key]) ?? I18N.no[key] ?? '';
 const tc = c => c.t[lang] || c.t.no;
 const pick = v => (v && typeof v === 'object') ? (v[lang] || v.no) : v;
 const fmt = n => Math.round(n).toLocaleString(lang === 'en' ? 'en-US' : 'nb-NO');
+/* Tall som teller opp fra 0 til resultatet. Finner alle tall i en tekst (f.eks. «886 000+», «9,1 %»,
+   «32,7 mill.», «NOK 100,000+», «25 + 150») og teller dem opp samtidig, med samme tusenskille,
+   desimaler og tekst rundt som i det endelige tallet. Hvert tall telles opp én gang per sidevisning. */
+const NUM_RE = /\d+(?:[ \u00a0\u202f.,]\d+)*/g;
+function numParts(text){
+  const parts = []; let last = 0;
+  text.replace(NUM_RE, (m, at) => {
+    parts.push(text.slice(last, at));
+    const segs = m.split(/[ \u00a0\u202f.,]/), seps = m.match(/[ \u00a0\u202f.,]/g) || [];
+    let dec = '', dsep = '';
+    if (seps.length && segs[segs.length - 1].length !== 3) { dec = segs.pop(); dsep = seps.pop(); }
+    parts.push({v: +(segs.join('') + (dec ? '.' + dec : '')), d: dec.length, gsep: seps[0] || '', dsep});
+    last = at + m.length; return m;
+  });
+  parts.push(text.slice(last));
+  return parts;
+}
+function numText(parts, p){
+  return parts.map(x => {
+    if (typeof x === 'string') return x;
+    let [i, f] = (x.v * p).toFixed(x.d).split('.');
+    if (x.gsep) i = i.replace(/\B(?=(\d{3})+(?!\d))/g, x.gsep);
+    return f ? i + x.dsep + f : i;
+  }).join('');
+}
+function countTo(el, text, delay){
+  const parts = numParts(text), run = el._run = (el._run || 0) + 1;
+  el.classList.add('counted');
+  if (reduce || parts.length < 3) { el.textContent = text; return; }
+  el.textContent = numText(parts, 0);
+  let t0 = null;
+  const dur = 1600, step = t => {
+    if (el._run !== run) return;
+    if (t0 === null) t0 = t + (delay || 0);
+    const p = Math.max(0, Math.min(1, (t - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+    el.textContent = p < 1 ? numText(parts, e) : text;
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+const statText = el => fmt(+el.dataset.count) + (el.dataset.suffix || '');
+function countUp(el){
+  if (el.classList.contains('counted')) return;
+  const r = el.closest('.reveal'), d = r ? parseFloat(r.style.getPropertyValue('--d')) || 0 : 0;
+  countTo(el, statText(el), d * 1000);
+}
+/* Tallene i casene lages når caset åpnes, så de settes til 0 med en gang og telles opp når de vises */
+const metricObs = new IntersectionObserver(entries => entries.forEach(en => {
+  if (!en.isIntersecting) return;
+  metricObs.unobserve(en.target);
+  countTo(en.target, en.target.dataset.final);
+}), {threshold:.6});
+function armMetrics(animate){
+  metricObs.disconnect();
+  document.querySelectorAll('#dlg-metrics .metric-num').forEach(el => {
+    el.dataset.final = el.textContent;
+    if (!animate || reduce) return;
+    const parts = numParts(el.textContent);
+    if (parts.length < 3) return;
+    el.textContent = numText(parts, 0);
+    metricObs.observe(el);
+  });
+}
 
 /* ---------- Bygg kortene ---------- */
 const list = $('cases');
@@ -1881,6 +1968,7 @@ function fillDialog(i, keepMedia){
   ].concat(c.tools ? [[tr('dlg.tools'), c.tools.join(', ')]] : []).map(([k,v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('dlg-metrics').hidden = !(x.metrics && x.metrics.length);
   $('dlg-metrics').innerHTML = (x.metrics || []).map(([n,l]) => `<div><span class="metric-num">${esc(n)}</span><span class="metric-label">${esc(l)}</span></div>`).join('');
+  armMetrics(!keepMedia);
   $('dlg-list').innerHTML = x.bullets.map(b => `<li>${esc(b)}</li>`).join('');
   $('dlg-quote').innerHTML = c.quote ? [].concat(c.quote).map(q => `<blockquote class="quote"><p>${esc(pick(q.text))}</p><footer>${esc(pick(q.by))}</footer></blockquote>`).join('') : '';
   $('dlg-gal').innerHTML = c.gallery ? `<span class="label">${tr('dlg.gal')}</span><ul class="gal-grid">${c.gallery.map((g,k) => `<li><button type="button" class="gal-item" data-g="${k}" aria-label="${esc(pick(g.cap))}"><img src="${g.src}" alt="" loading="lazy"></button></li>`).join('')}</ul>` : '';
@@ -1949,7 +2037,7 @@ function applyLang(next, save){
   document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.setAttribute('placeholder', tr(el.dataset.i18nPh)); });
   if (window.chatRelang) window.chatRelang();
   document.querySelectorAll('[data-i18n-alt]').forEach(el => { el.setAttribute('alt', tr(el.dataset.i18nAlt)); });
-  document.querySelectorAll('[data-count].counted').forEach(el => { el.textContent = fmt(+el.dataset.count) + (el.dataset.suffix || ''); });
+  document.querySelectorAll('[data-count].counted').forEach(el => { el._run = (el._run || 0) + 1; el.textContent = statText(el); });
   document.querySelectorAll('.lang-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false'));
   { const src = document.querySelector(`.lang-btn[data-lang="${lang}"] .flag`);
     if (src) document.querySelectorAll('.lang-toggle').forEach(t => { t.innerHTML = src.outerHTML + `<span>${lang === 'en' ? 'EN' : 'NO'}</span>`; }); }
@@ -1977,6 +2065,32 @@ testiList.querySelectorAll('li').forEach(el => el.classList.remove('in'));
 
 const fromHash = CASES.findIndex(c => location.hash === '#case-' + c.id);
 if (fromHash > -1) openCase(fromHash);
+/* Mobil: en kopi av logolisten gjør at raden glir sømløst rundt */
+{ const tr = document.querySelector('.logos-track'), ul = tr && tr.querySelector('ul');
+  if (ul) { const c = ul.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.querySelectorAll('a').forEach(a => a.tabIndex = -1); tr.appendChild(c); } }
+/* Mobil: logoraden roterer av seg selv, kan swipes begge veier, og fortsetter å rotere når man slipper */
+{ const box = document.querySelector('.logos'), tr = box && box.querySelector('.logos-track'), mq = window.matchMedia('(max-width:760px)');
+  if (tr) {
+    let x = 0, last = 0, drag = false, sx = 0, sy = 0, bx = 0, moved = false, axis = 0, vel = 0, lt = 0, lx = 0, raf = 0;
+    const AUTO = 30; // px per sekund
+    const half = () => tr.scrollWidth / 2;
+    const wrap = () => { const h = half(); if (h > 0) { x %= h; if (x > 0) x -= h; } };
+    const tick = t => { const dt = Math.min(.05, (t - (last || t)) / 1000); last = t;
+      if (!drag) { if (Math.abs(vel) > 5) { x += vel * dt; vel *= Math.pow(.04, dt); } else { vel = 0; x -= AUTO * dt; } }
+      wrap(); tr.style.transform = 'translate3d(' + x + 'px,0,0)'; raf = requestAnimationFrame(tick); };
+    const start = () => { if (raf) return; tr.classList.add('js-glide'); last = 0; raf = requestAnimationFrame(tick); };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; tr.classList.remove('js-glide'); tr.style.transform = ''; };
+    const sync = () => mq.matches ? start() : stop();
+    (mq.addEventListener ? mq.addEventListener('change', sync) : mq.addListener(sync)); sync();
+    box.addEventListener('touchstart', e => { if (!raf) return; const p = e.touches[0]; drag = true; moved = false; axis = 0; vel = 0; sx = lx = p.clientX; sy = p.clientY; bx = x; lt = performance.now(); }, { passive: true });
+    box.addEventListener('touchmove', e => { if (!drag) return; const p = e.touches[0], dx = p.clientX - sx, dy = p.clientY - sy;
+      if (!axis && (Math.abs(dx) > 6 || Math.abs(dy) > 6)) axis = Math.abs(dx) > Math.abs(dy) ? 1 : 2;
+      if (axis === 2) { drag = false; return; }
+      if (axis === 1) { e.preventDefault(); moved = true; x = bx + dx; const n = performance.now(), d = n - lt; if (d > 0) vel = .8 * vel + .2 * ((p.clientX - lx) / d * 1000); lt = n; lx = p.clientX; } }, { passive: false });
+    const end = () => { if (!drag) return; drag = false; if (performance.now() - lt > 80) vel = 0; vel = Math.max(-2500, Math.min(2500, vel)); };
+    box.addEventListener('touchend', end); box.addEventListener('touchcancel', end);
+    box.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  } }
 /* Trykk på en logo åpner caset den hører til */
 document.querySelectorAll('.logos a[data-case]').forEach(a => a.addEventListener('click', e => {
   const i = CASES.findIndex(c => c.id === a.dataset.case);
@@ -2078,6 +2192,12 @@ const onScroll = () => bar.classList.toggle('scrolled', window.scrollY > 24);
   }
 }
 onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+/* Forsiden: menyen fader rolig inn og glir ned med en gang man begynner å scrolle. Kontakt står fast ved språkvalget */
+if (document.documentElement.dataset.page === 'home') {
+  let r2 = 0;
+  const np = () => { r2 = 0; bar.classList.toggle('nav-in', window.scrollY > 12); };
+  np(); window.addEventListener('scroll', () => { if (!r2) r2 = requestAnimationFrame(np); }, {passive:true});
+}
 /* Arbeid: hopp forbi logoene til casene, så toppmenyen står helt fremme */
 if (document.documentElement.dataset.page === 'home') {
   const toWork = smooth => { const cs = document.getElementById('cases'); if (!cs) return;
@@ -2105,19 +2225,6 @@ const secObs = new IntersectionObserver(entries => {
 ['top','arbeid','verktoy','anbefalinger','attester','om-meg','kontakt'].forEach(id => secObs.observe($(id)));
 
 /* ---------- Animasjon ved scroll ---------- */
-function countUp(el){
-  const target = +el.dataset.count, suffix = el.dataset.suffix || '';
-  el.classList.add('counted');
-  if (reduce) { el.textContent = fmt(target) + suffix; return; }
-  const t0 = performance.now(), dur = 1600, run = el._run = (el._run || 0) + 1;
-  const step = t => {
-    if (el._run !== run) return;
-    const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-    el.textContent = fmt(target * e) + suffix;
-    if (p < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
 const revObs = new IntersectionObserver(entries => {
   entries.forEach(en => {
     const el = en.target;
